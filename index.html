@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Mandiri Pertemuan 3: Penerapan Perkalian Bilangan Bulat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-amber-800 via-orange-700 to-rose-800 text-white shadow-md">
+        <div class="max-w-3xl mx-auto px-4 py-6 sm:px-6">
+            <span class="inline-block bg-amber-500/40 border border-amber-200/30 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+                Kuis Mandiri Interaktif • Pertemuan 3 dari 3
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold">
+                Penerapan Perkalian Bilangan Bulat
+            </h1>
+            <p class="text-amber-100 text-xs sm:text-sm mt-1">
+                5 Soal Objektif • Pemecahan Masalah & Interpretasi Hasil
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl w-full mx-auto px-4 py-8 sm:px-6 flex-1 space-y-6">
+
+        <!-- Identitas Siswa -->
+        <section id="identity-box" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 class="text-sm font-bold text-slate-800 mb-3">📝 Identitas Peserta Didik (Opsional)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="student-name" placeholder="Nama Lengkap..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <input type="text" id="student-class" placeholder="Kelas (contoh: VII-A)..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+        </section>
+
+        <!-- Container Soal -->
+        <form id="quiz-form" class="space-y-5"></form>
+
+        <!-- Tombol Submit -->
+        <div id="submit-section" class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <p id="warning-msg" class="text-xs font-semibold text-rose-600 hidden">⚠️ Harap jawab semua 5 soal terlebih dahulu sebelum melihat hasil!</p>
+            <button type="button" onclick="gradeQuiz()" class="w-full sm:w-auto ml-auto bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition cursor-pointer">
+                Selesai & Lihat Hasil
+            </button>
+        </div>
+
+        <!-- Hasil Akhir & Pembahasan -->
+        <section id="result-section" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-md border-2 border-amber-600 p-6 text-center space-y-3">
+                <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Hasil Kuis Pertemuan 3</span>
+                <h2 id="res-student" class="text-lg font-bold text-slate-800"></h2>
+                <div class="py-2">
+                    <span id="res-score" class="text-5xl font-extrabold text-amber-700">0</span>
+                    <span class="text-lg font-bold text-slate-400">/ 100</span>
+                </div>
+                <p id="res-summary" class="text-sm font-medium text-slate-600"></p>
+                <div class="pt-3 flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="resetQuiz()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold py-2.5 px-6 rounded-xl transition cursor-pointer">
+                        🔄 Ulangi Kuis
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h3 class="text-base font-bold text-slate-900">📋 Review Jawaban & Pembahasan</h3>
+                <div id="review-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-xs text-slate-400">
+        Kuis Mandiri Matematika SMP Kelas VII • Perkalian Bilangan Bulat (Pertemuan 3)
+    </footer>
+
+    <script>
+        const questions = [
+            {
+                q: "Pedagang Luti Gendang memperoleh keuntungan Rp4.000 setiap hari selama 5 hari. Model perkalian dan total keuntungan yang diperoleh pedagang tersebut adalah ....",
+                options: [
+                    "5 × (−4.000) = −20.000",
+                    "5 × (+4.000) = +20.000",
+                    "4 × (+5.000) = +20.000",
+                    "5 × (+4.000) = +9.000"
+                ],
+                correct: 1,
+                explanation: "Keuntungan harian +Rp4.000 selama 5 hari dimodelkan sebagai 5 × (+4.000) = +20.000 (total keuntungan Rp20.000)."
+            },
+            {
+                q: "Usaha Rendang Pak Diki mengalami perubahan hasil sebesar −Rp7.000 setiap hari selama 6 hari. Total perubahan yang dialami usaha Pak Diki adalah ....",
+                options: [
+                    "+Rp42.000",
+                    "−Rp13.000",
+                    "−Rp42.000",
+                    "−Rp49.000"
+                ],
+                correct: 2,
+                explanation: "Model matematikanya adalah 6 × (−7.000) = −42.000, yang berarti mengalami total perubahan negatif sebesar Rp42.000."
+            },
+            {
+                q: "Hasil usaha Getuk Pak Joko berubah sebesar −Rp5.000 per hari selama 8 hari sehingga diperoleh 8 × (−5.000) = −40.000. Penafsiran yang paling tepat mengenai angka −40.000 adalah ....",
+                options: [
+                    "Saldo akhir uang kas Pak Joko pasti bersisa Rp40.000",
+                    "Total perubahan negatif (kerugian) usaha Pak Joko selama 8 hari adalah Rp40.000",
+                    "Modal awal usaha Pak Joko sebelum berjualan adalah Rp40.000",
+                    "Keuntungan bersih Pak Joko pada hari kedelapan adalah Rp40.000"
+                ],
+                correct: 1,
+                explanation: "Hasil negatif pada model n × (−a) menyatakan total perubahan negatif (kerugian) selama n hari menurut model, bukan saldo akhir kas usaha."
+            },
+            {
+                q: "Pada periode yang sama selama 5 hari, perubahan hasil usaha Pak Jarwo adalah −Rp8.000 per hari, sedangkan usaha Pak Joko +Rp8.000 per hari. Perbandingan hasil keduanya adalah ....",
+                options: [
+                    "Pak Jarwo −40.000 dan Pak Joko +40.000; besar perubahan sama tetapi arahnya berlawanan",
+                    "Pak Jarwo +40.000 dan Pak Joko −40.000; keduanya mengalami keuntungan",
+                    "Pak Jarwo −13.000 dan Pak Joko +13.000; usaha Pak Joko lebih kecil",
+                    "Pak Jarwo −40.000 dan Pak Joko −40.000; keduanya mengalami kerugian yang sama"
+                ],
+                correct: 0,
+                explanation: "Pak Jarwo: 5 × (−8.000) = −40.000 (rugi Rp40.000) dan Pak Joko: 5 × (+8.000) = +40.000 (untung Rp40.000). Nilai mutlaknya sama (40.000) dengan arah perubahan berlawanan."
+            },
+            {
+                q: "Seorang murid menuliskan hasil perhitungan (−6) × (−4) = −24. Evaluasi dan perbaikan yang tepat untuk jawaban murid tersebut adalah ....",
+                options: [
+                    "Sudah benar karena terdapat tanda negatif pada kedua bilangan",
+                    "Salah, hasil yang benar adalah +24 karena perkalian dua bilangan negatif menghasilkan bilangan positif",
+                    "Salah, hasil yang benar adalah −10 karena kedua bilangan harus dijumlahkan",
+                    "Salah, hasil yang benar adalah +10 karena tanda negatif saling menghilangkan saat dijumlahkan"
+                ],
+                correct: 1,
+                explanation: "Sesuai aturan tanda perkalian bilangan bulat, perkalian dua bilangan bertanda sama (negatif × negatif) selalu menghasilkan bilangan positif, yaitu (−6) × (−4) = +24."
+            }
+        ];
+
+        function renderQuiz() {
+            const form = document.getElementById('quiz-form');
+            form.innerHTML = '';
+            questions.forEach((item, idx) => {
+                const letters = ['A', 'B', 'C', 'D'];
+                let optsHtml = '';
+                item.options.forEach((opt, oIdx) => {
+                    optsHtml += `
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-amber-50/50 cursor-pointer transition">
+                            <input type="radio" name="q${idx}" value="${oIdx}" class="mt-1 accent-amber-600 w-4 h-4 shrink-0">
+                            <span class="text-sm text-slate-700"><strong class="text-slate-900 mr-1">${letters[oIdx]}.</strong> ${opt}</span>
+                        </label>
+                    `;
+                });
+
+                form.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-md">Soal ${idx + 1}</span>
+                        </div>
+                        <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${item.q}</p>
+                        <div class="space-y-2 pt-1">${optsHtml}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function gradeQuiz() {
+            const answers = [];
+            for (let i = 0; i < questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    document.getElementById('warning-msg').classList.remove('hidden');
+                    return;
+                }
+                answers.push(parseInt(selected.value));
+            }
+
+            document.getElementById('warning-msg').classList.add('hidden');
+            let correctCount = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((item, idx) => {
+                const isRight = answers[idx] === item.correct;
+                if (isRight) correctCount++;
+
+                reviewContainer.innerHTML += `
+                    <div class="bg-white rounded-2xl border ${isRight ? 'border-emerald-300' : 'border-rose-300'} p-5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase ${isRight ? 'text-emerald-700' : 'text-rose-700'}">
+                                Soal ${idx + 1} • ${isRight ? '✅ Benar' : '❌ Kurang Tepat'}
+                            </span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-800 whitespace-pre-line">${item.q}</p>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            Jawabanmu: <strong class="${isRight ? 'text-emerald-700' : 'text-rose-700'}">${letters[answers[idx]]}. ${item.options[answers[idx]]}</strong>
+                        </p>
+                        ${!isRight ? `<p class="text-xs sm:text-sm text-emerald-700">Kunci Jawaban: <strong>${letters[item.correct]}. ${item.options[item.correct]}</strong></p>` : ''}
+                        <div class="bg-slate-50 p-3 rounded-xl text-xs text-slate-700 border border-slate-200">
+                            <strong>Pembahasan:</strong> ${item.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            const score = Math.round((correctCount / questions.length) * 100);
+            const sName = document.getElementById('student-name').value.trim();
+            const sClass = document.getElementById('student-class').value.trim();
+            document.getElementById('res-student').textContent = sName ? `${sName} ${sClass ? `(${sClass})` : ''}` : 'Peserta Didik';
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-summary').textContent = `Kamu menjawab benar ${correctCount} dari ${questions.length} soal.`;
+
+            document.getElementById('quiz-form').classList.add('hidden');
+            document.getElementById('identity-box').classList.add('hidden');
+            document.getElementById('submit-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('result-section').classList.add('hidden');
+            document.getElementById('quiz-form').classList.remove('hidden');
+            document.getElementById('identity-box').classList.remove('hidden');
+            document.getElementById('submit-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
